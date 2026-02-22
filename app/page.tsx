@@ -23,9 +23,10 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="bg-black text-white min-h-screen pt-24 md:pt-32">
+    <main className="bg-black text-white pt-24 md:pt-32">
 
-      <div className="px-6 md:px-10 flex flex-col md:flex-row items-center gap-12">
+      {/* HERO SECTION */}
+      <section className="px-6 md:px-10 flex flex-col md:flex-row items-center gap-12 min-h-[80vh]">
 
         {/* Slideshow */}
         <div className="w-full md:w-1/2 flex justify-center">
@@ -61,25 +62,37 @@ export default function Home() {
             HOUSE
           </h1>
 
-          <div className="mt-6 md:mt-10">
-            <h2 className="text-lg md:text-xl text-orange-500 tracking-widest">
-              ABOUT
-            </h2>
-
-            <p className="mt-4 text-sm md:text-base text-gray-300 leading-relaxed max-w-lg mx-auto md:mx-0">
-              Gimbal House is a rental company, with inhouse operators,
-              who collaborate with feature films, ad-films & media firms
-              to create stabilised camera movements.
-            </p>
-
-            <p className="mt-4 italic text-gray-500 text-sm md:text-base">
-              Founded by Nageshwar Rao Gude
-            </p>
-          </div>
+          <p className="mt-6 text-sm md:text-base text-gray-300 leading-relaxed max-w-lg mx-auto md:mx-0">
+            Gimbal House is a rental company with in-house operators,
+            collaborating with feature films, ad-films & media firms
+            to create stabilized camera movements.
+          </p>
 
         </div>
 
-      </div>
+      </section>
+
+      {/* BROCHURE SECTION */}
+      <section className="bg-zinc-900 py-20 px-6 md:px-16 text-center">
+
+        <h2 className="text-2xl md:text-4xl font-semibold text-orange-400 tracking-widest">
+          COMPANY BROCHURE
+        </h2>
+
+        <p className="mt-6 text-gray-300 max-w-2xl mx-auto text-sm md:text-base">
+          Download our official Gimbal House brochure to explore our complete
+          equipment lineup, motion systems, and production capabilities.
+        </p>
+
+        <a
+          href="/gimbal-house-brochure.pdf"
+          download
+          className="inline-block mt-10 bg-orange-500 hover:bg-orange-600 transition px-8 py-4 rounded-xl font-semibold tracking-widest"
+        >
+          DOWNLOAD BROCHURE
+        </a>
+
+      </section>
 
     </main>
   );
