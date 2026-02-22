@@ -1,65 +1,86 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function Home() {
+  const images = [
+    "/slide1.jpg",
+    "/slide2.jpg",
+    "/slide3.jpg",
+    "/slide4.jpg",
+    "/slide5.jpg",
+  ];
+
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % images.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="bg-black text-white min-h-screen pt-24 md:pt-32">
+
+      <div className="px-6 md:px-10 flex flex-col md:flex-row items-center gap-12">
+
+        {/* Slideshow */}
+        <div className="w-full md:w-1/2 flex justify-center">
+          <div className="relative w-full max-w-[500px] h-[250px] sm:h-[350px] md:h-[400px] overflow-hidden rounded-xl shadow-2xl">
+
+            {images.map((src, index) => (
+              <div
+                key={index}
+                className={`absolute inset-0 transition-opacity duration-1000 ${
+                  index === current ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <Image
+                  src={src}
+                  alt={`Slide ${index}`}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            ))}
+
+          </div>
+        </div>
+
+        {/* Text Section */}
+        <div className="w-full md:w-1/2 text-center md:text-left">
+
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-widest">
+            GIMBAL
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-widest text-orange-500">
+            HOUSE
+          </h1>
+
+          <div className="mt-6 md:mt-10">
+            <h2 className="text-lg md:text-xl text-orange-500 tracking-widest">
+              ABOUT
+            </h2>
+
+            <p className="mt-4 text-sm md:text-base text-gray-300 leading-relaxed max-w-lg mx-auto md:mx-0">
+              Gimbal House is a rental company, with inhouse operators,
+              who collaborate with feature films, ad-films & media firms
+              to create stabilised camera movements.
+            </p>
+
+            <p className="mt-4 italic text-gray-500 text-sm md:text-base">
+              Founded by Nageshwar Rao Gude
+            </p>
+          </div>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+      </div>
+
+    </main>
   );
 }
